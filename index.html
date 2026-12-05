@@ -42,8 +42,8 @@
     <!-- 待辦清單,內容由 app.js 動態產生 -->
     <ul id="todo-list" class="todo-list"></ul>
 
-    <!-- 清單為空時顯示的提示 -->
-    <p id="empty-state" class="empty-state" hidden>還沒有任何待辦事項,新增一個吧!</p>
+    <!-- 清單為空時顯示的提示;aria-live 讓螢幕閱讀器在內容變化時唸出來 -->
+    <p id="empty-state" class="empty-state" aria-live="polite" hidden>還沒有任何待辦事項,新增一個吧!</p>
 
     <footer class="card-footer">
       <span id="remaining-count">未完成:0 項</span>
