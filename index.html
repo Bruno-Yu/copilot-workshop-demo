@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待辦清單</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <h1>待辦清單</h1>
+    </header>
+
+    <!-- 新增待辦的表單:用 form 讓 Enter 鍵也能送出 -->
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <input id="todo-input" type="text" placeholder="輸入待辦事項…" aria-label="待辦事項內容" maxlength="200">
+      <button type="submit" class="btn-primary">新增</button>
+    </form>
+
+    <!-- 待辦清單,內容由 app.js 動態產生 -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- 清單為空時顯示的提示 -->
+    <p id="empty-state" class="empty-state" hidden>還沒有任何待辦事項,新增一個吧!</p>
+
+    <footer class="card-footer">
+      <span id="remaining-count">未完成:0 項</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
