@@ -70,10 +70,11 @@ function getVisibleTodos() {
 }
 
 // 清單為空時,依情況給不同提示
+// 有資料但被篩掉時,要明講「只是被篩選隱藏、不是被刪除」,避免使用者以為資料不見了
 function getEmptyMessage() {
   if (todos.length === 0) return '還沒有任何待辦事項,新增一個吧!';
-  if (currentFilter === 'active') return '沒有未完成的事項。';
-  return '沒有已完成的事項。';
+  const label = currentFilter === 'active' ? '未完成' : '已完成';
+  return `目前沒有${label}的事項。其他 ${todos.length} 筆只是被篩選條件隱藏了,切換到「全部」就看得到。`;
 }
 
 function render() {
