@@ -1,11 +1,19 @@
 // ===== 常數與 DOM 參照 =====
 const STORAGE_KEY = 'todos';
+const THEME_KEY = 'todo-theme';
 
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const emptyState = document.getElementById('empty-state');
 const remainingCount = document.getElementById('remaining-count');
+const filterButtons = document.querySelectorAll('.btn-filter');
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const themeLabel = document.getElementById('theme-label');
+
+// 目前的篩選條件:'all' | 'active' | 'completed'
+let currentFilter = 'all';
 
 // ===== 資料存取 =====
 
@@ -52,13 +60,68 @@ function createTodoItem(todo) {
   return li;
 }
 
-function render() {
-  list.replaceChildren(...todos.map(createTodoItem));
-  emptyState.hidden = todos.length > 0;
+// 依目前篩選條件挑出要顯示的項目
+function getVisibleTodos() {
+  if (currentFilter === 'active') return todos.filter((todo) => !todo.completed);
+  if (currentFilter === 'completed') return todos.filter((todo) => todo.completed);
+  return todos;
+}
 
+// 清單為空時,依情況給不同提示
+function getEmptyMessage() {
+  if (todos.length === 0) return '還沒有任何待辦事項,新增一個吧!';
+  if (currentFilter === 'active') return '沒有未完成的事項。';
+  return '沒有已完成的事項。';
+}
+
+function render() {
+  const visibleTodos = getVisibleTodos();
+  list.replaceChildren(...visibleTodos.map(createTodoItem));
+  emptyState.hidden = visibleTodos.length > 0;
+  emptyState.textContent = getEmptyMessage();
+
+  // 計數永遠用全部資料算,不受篩選影響
   const remaining = todos.filter((todo) => !todo.completed).length;
   remainingCount.textContent = `未完成:${remaining} 項`;
 }
+
+// ===== 篩選 =====
+
+function setFilter(filter) {
+  currentFilter = filter;
+  filterButtons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  });
+  render();
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => setFilter(button.dataset.filter));
+});
+
+// ===== 深色模式 =====
+// 初始主題已由 index.html <head> 的小段程式設定好,這裡只負責同步按鈕與切換
+
+function syncThemeButton() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  themeIcon.textContent = isDark ? '☀️' : '🌙';
+  themeLabel.textContent = isDark ? '淺色模式' : '深色模式';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem(THEME_KEY, next); // 手動切換過就記住,之後不再跟隨系統
+  syncThemeButton();
+});
+
+// 使用者從沒手動切換過時,系統深淺色改變也要跟著變
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+  if (localStorage.getItem(THEME_KEY)) return;
+  document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+  syncThemeButton();
+});
 
 // ===== 事件處理 =====
 
@@ -97,4 +160,5 @@ list.addEventListener('click', (event) => {
   render();
 });
 
+syncThemeButton();
 render();

@@ -11,6 +11,22 @@
   --color-danger: #dc2626;
   --color-shadow: rgba(0, 0, 0, 0.08);
   --radius: 12px;
+  color-scheme: light;
+}
+
+/* ===== 深色主題:只覆寫變數,其他規則完全不用動 ===== */
+:root[data-theme="dark"] {
+  --color-bg: #111827;
+  --color-card: #1f2937;
+  --color-text: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-border: #374151;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-on-primary: #0b1220;
+  --color-danger: #f87171;
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
 }
 
 * {
@@ -36,9 +52,58 @@ body {
   box-shadow: 0 4px 16px var(--color-shadow);
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .card-header h1 {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 1.5rem;
+}
+
+.btn-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-theme:hover {
+  border-color: var(--color-primary);
+}
+
+/* ===== 篩選按鈕 ===== */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-filter {
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* 選中的篩選:用 aria-pressed 當樣式依據,狀態和無障礙資訊只有一個來源 */
+.btn-filter[aria-pressed="true"] {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 /* ===== 新增表單 ===== */

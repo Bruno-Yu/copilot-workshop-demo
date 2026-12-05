@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>待辦清單</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- 在畫面繪製前先決定深淺色,避免重新整理時閃一下淺色(FOUC) -->
+  <script>
+    (function () {
+      let saved = null;
+      try { saved = localStorage.getItem('todo-theme'); } catch (e) { /* 無法存取就跟隨系統 */ }
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <main class="card">
     <header class="card-header">
       <h1>待辦清單</h1>
+      <!-- 深色模式切換按鈕,圖示與文字由 app.js 依目前主題更新 -->
+      <button id="theme-toggle" type="button" class="btn-theme" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">深色模式</span>
+      </button>
     </header>
 
     <!-- 新增待辦的表單:用 form 讓 Enter 鍵也能送出 -->
@@ -17,6 +31,13 @@
       <input id="todo-input" type="text" placeholder="輸入待辦事項…" aria-label="待辦事項內容" maxlength="200">
       <button type="submit" class="btn-primary">新增</button>
     </form>
+
+    <!-- 篩選按鈕:aria-pressed 標示目前選中的是哪一個 -->
+    <div class="filters" role="group" aria-label="篩選待辦事項">
+      <button type="button" class="btn-filter" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" class="btn-filter" data-filter="active" aria-pressed="false">未完成</button>
+      <button type="button" class="btn-filter" data-filter="completed" aria-pressed="false">已完成</button>
+    </div>
 
     <!-- 待辦清單,內容由 app.js 動態產生 -->
     <ul id="todo-list" class="todo-list"></ul>
