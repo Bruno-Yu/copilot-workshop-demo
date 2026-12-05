@@ -1,3 +1,5 @@
+> 📄 **[作品集 PORTFOLIO.md](PORTFOLIO.md)** ・ 🧭 **[逐步解說 WALKTHROUGH.md](WALKTHROUGH.md)** ・ 🌐 **[線上展示](https://bruno-yu.github.io/copilot-workshop-demo/)**
+
 # GitHub Copilot 實戰工作坊:Agent Mode × MCP × Agentic Workflows
 
 <img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" />
