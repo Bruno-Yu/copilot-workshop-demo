@@ -1,6 +1,8 @@
 // ===== 常數與 DOM 參照 =====
 const STORAGE_KEY = 'todos';
 const THEME_KEY = 'todo-theme';
+const FILTER_KEY = 'todo-filter';
+const VALID_FILTERS = ['all', 'active', 'completed'];
 
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
@@ -87,8 +89,19 @@ function render() {
 
 // ===== 篩選 =====
 
+// 讀回上次的篩選條件;不是三種合法值之一(或讀不到)就安全回退成「全部」
+function loadFilter() {
+  try {
+    const saved = localStorage.getItem(FILTER_KEY);
+    return VALID_FILTERS.includes(saved) ? saved : 'all';
+  } catch {
+    return 'all';
+  }
+}
+
 function setFilter(filter) {
   currentFilter = filter;
+  localStorage.setItem(FILTER_KEY, filter);
   filterButtons.forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   });
@@ -161,4 +174,4 @@ list.addEventListener('click', (event) => {
 });
 
 syncThemeButton();
-render();
+setFilter(loadFilter()); // 套用上次的篩選條件並畫出清單
